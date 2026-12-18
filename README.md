@@ -1,34 +1,58 @@
+# Implementação de Camadas
 
+Agenda de compromissos em linha de comando, em TypeScript, organizada em camadas (UI, serviços, repositório e banco de dados PostgreSQL).
 
-# Passos para instalação e execução
+## Instalação e preparação do ambiente
 
-### Instalação e preparação do ambiente
-<ol>
-<li> Em uma pasta abra seu git bash e use <code>git clone url_do_repositório </code>
-<li>Abra um terminal no vs code e certifique-se de que ele está em <code>sua_pasta\Implementacao_de_camadas
-</code> (caso esteja em uma pasta anterior use <code>cd Implementacao_de_camadas</code>)
-<li>No terminal use <code>npm install</code> para instalar as dependências 
-<li>É preciso ter Postegres instalado
-<li>No postgres crie um banco de dados <code>Compromissos</code> e uma tabela usando o seguinte código. 
-<li>
+1. Clone o repositório e entre na pasta do projeto:
 
-<code>CREATE TABLE compromissos(
-	id SERIAL PRIMARY KEY, 
-	inicio TIMESTAMP NOT NULL,
-	fim TIMESTAMP NOT NULL,
-	descricao TEXT NOT NULL,
-	UNIQUE (inicio, fim));
-</code>
-<li> Vá para a pasta <code>BD</code> arquivo <code>postgres_compromissos.ts</code>
-<li> Altere a secção <code>password</code> para sua senha usada no usuário que criou o banco dados. Caso esteja usando outro user (que não o postgres) troque-o também . 
-<li> No temrinal teste os comandos disponíveis.
-</ol>
+   ```bash
+   git clone https://github.com/Paulo-Campos-18/Implementacao_de_camadas.git
+   cd Implementacao_de_camadas
+   ```
 
-### Execução (no terminal)
-<ol>
-<li> Para adicionar um compromisso: <code>npx ts-node main.ts add 'descrição' 'data' 'hora_inicio' 'hora_fim'</code> (data no formato -> dd/mm/yyyy e inicio e fim ->  hh:mm)
-<li> Para listar os  compromissos: <code>npx ts-node main.ts list</code>
-<li>Para obter mais exemplos: <code>npx ts-node main.ts help</code>
-</ol>
-    
+2. Instale as dependências:
 
+   ```bash
+   npm install
+   ```
+
+3. Tenha o **PostgreSQL** instalado e crie um banco de dados chamado `Compromissos` com a tabela:
+
+   ```sql
+   CREATE TABLE compromissos (
+       id SERIAL PRIMARY KEY,
+       inicio TIMESTAMP NOT NULL,
+       fim TIMESTAMP NOT NULL,
+       descricao TEXT NOT NULL,
+       UNIQUE (inicio, fim)
+   );
+   ```
+
+4. Configure as credenciais por **variáveis de ambiente** (nunca edite senha no código): copie `.env.example` para `.env` e preencha com os dados da sua máquina:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+   O arquivo `.env` já está no `.gitignore` e não deve ser versionado.
+
+## Execução (no terminal)
+
+- Adicionar um compromisso (data no formato `dd/mm/yyyy`, horários em `hh:mm`):
+
+  ```bash
+  npx ts-node main.ts add 'descrição' 'data' 'hora_inicio' 'hora_fim'
+  ```
+
+- Listar os compromissos:
+
+  ```bash
+  npx ts-node main.ts list
+  ```
+
+- Ver mais exemplos:
+
+  ```bash
+  npx ts-node main.ts help
+  ```

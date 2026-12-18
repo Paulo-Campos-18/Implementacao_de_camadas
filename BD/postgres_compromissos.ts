@@ -1,9 +1,17 @@
 import { Pool } from "pg";
-//Aqui você deve colocar os dados do seu bd para realizar a conecção
+
+// Carrega o arquivo .env local (se existir). Veja .env.example.
+try {
+    process.loadEnvFile(".env");
+} catch {
+    // Sem .env: usa as variáveis já definidas no ambiente.
+}
+
+// Credenciais vêm de variáveis de ambiente, nunca do código.
 export const db = new Pool({
-    user: "postgres",
-    host: "localhost",
-    database: "Compromissos",
-    password: "abc",//Altere a senha
-    port: 5432
-})
+    user: process.env.PGUSER ?? "postgres",
+    host: process.env.PGHOST ?? "localhost",
+    database: process.env.PGDATABASE ?? "Compromissos",
+    password: process.env.PGPASSWORD,
+    port: Number(process.env.PGPORT ?? 5432)
+});
